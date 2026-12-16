@@ -5,7 +5,8 @@ Progress is evidence-driven, not calendar-driven. Small logical commits, documen
 | Milestone | Deliverable | Exit criteria |
 |---|---|---|
 | Phase 0 | Research preview | Initial audit, feasibility and threat model documented |
-| Phase 1A | Isolated build environment | Verified reference media, KVM/UEFI readiness, dependency baseline |
+| Phase 1A | Development infrastructure alpha | Read-only host checks, validation tests, CI and documented readiness gaps |
+| Phase 1B | Isolated Debian build environment | Pinned dependencies, reference media and repeatable container build verified |
 | v0.1 | Test ISO | Repeatable build, live boot and offline VM install; BIOS/UEFI verified where supported |
 | v0.2 | Usability | KDE layout, onboarding, student profile and language selection verified |
 | v0.3 | Security | Signed package flows, encryption and recovery tests; failure boundaries documented |
