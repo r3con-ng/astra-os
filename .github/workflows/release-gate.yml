@@ -1,0 +1,23 @@
+name: Release gate
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  validate-release-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate repository
+        run: bash scripts/validate.sh
+      - name: Ensure release is not advertised as bootable
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! grep -q "No bootable ISO" README.md; then
+            echo "Release disclaimer missing"
+            exit 1
+          fi
+          echo "Infrastructure release disclaimer present"
