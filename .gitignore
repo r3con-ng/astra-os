@@ -16,3 +16,7 @@ virtual-machines/
 build-cache/
 upstream-research/
 private/
+
+# Python test caches
+__pycache__/
+*.pyc
