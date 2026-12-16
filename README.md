@@ -1,8 +1,8 @@
-# India-first education OS — research preview
+# Astra OS — research preview
 
 An independent open-source operating system proposal for students, educators and low-resource learning environments. Built in public, one verified milestone at a time.
 
-**Status: Phase 0 research completed. No bootable ISO or production release exists.** The public project name is subject to clearance. This is an independent community project, not affiliated with Debian, KDE, C-DAC or the Government of India.
+**Status: Phase 0 research completed. No bootable ISO or production release exists.** Astra OS is a working project name pending formal trademark clearance. This independent educational Linux initiative is unrelated to the existing Astra Linux distribution and is not affiliated with Debian, KDE, C-DAC or the Government of India.
 
 ## Goals
 - Debian Stable and KDE Plasma foundation; small, maintainable distribution-specific layer.
