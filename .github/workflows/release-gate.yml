@@ -9,7 +9,7 @@ jobs:
   validate-release-metadata:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate repository
         run: bash scripts/validate.sh
       - name: Ensure release is not advertised as bootable
