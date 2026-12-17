@@ -1,0 +1,26 @@
+name: Security baseline
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  secret-patterns-and-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files for prohibited artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -Ei "(\.iso$|\.qcow2$|\.img$|\.pem$|\.p12$|\.key$|(^|/)\.env$)"; then
+            echo "Unexpected binary or sensitive artifact tracked"
+            exit 1
+          fi
+          echo "No prohibited artifacts tracked"
+      - name: Validate project
+        run: bash scripts/validate.sh
