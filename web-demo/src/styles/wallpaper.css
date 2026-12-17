@@ -1,0 +1,139 @@
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0c16;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+}
+
+.wallpaper-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.015);
+}
+
+.wallpaper-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+.wp-star--twinkle {
+  animation: wpTwinkle 5.5s ease-in-out infinite;
+}
+
+.wp-aurora {
+  animation: wpAurora 18s ease-in-out infinite alternate;
+  transform-origin: 50% 30%;
+}
+
+.wp-tree {
+  filter: drop-shadow(0 6px 18px rgba(10, 8, 16, 0.35));
+}
+
+/* Drifting petals */
+.wallpaper-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wp-petal {
+  position: absolute;
+  top: -8vh;
+  display: block;
+  border-radius: 72% 28% 64% 36% / 58% 42% 58% 42%;
+  opacity: 0;
+  animation-name: wpPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.wp-petal--0 {
+  background: linear-gradient(135deg, #ffd0c4, #fa9c9c);
+}
+
+.wp-petal--1 {
+  background: linear-gradient(135deg, #e3d8ff, #c8b6ff);
+}
+
+.wp-petal--2 {
+  background: linear-gradient(135deg, #ffe3c4, #f7b48f);
+}
+
+.wallpaper--aurora .wp-petal {
+  border-radius: 40% 60% 55% 45%;
+  background: linear-gradient(135deg, #e9fffb, #8fe3d6);
+}
+
+.wallpaper--ember .wp-petal {
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #ffe3b0, #ff9b5c);
+}
+
+.wallpaper--daybreak .wp-petal {
+  background: linear-gradient(135deg, #ffffff, #e3d8ff);
+}
+
+.wallpaper:not(.is-animated) .wp-star--twinkle,
+.wallpaper:not(.is-animated) .wp-aurora,
+.wallpaper:not(.is-animated) .wp-petal {
+  animation: none;
+}
+
+.wallpaper:not(.is-animated) .wp-petal {
+  display: none;
+}
+
+@keyframes wpTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes wpAurora {
+  0% {
+    transform: translate3d(-2%, 0, 0) scaleY(0.96);
+  }
+  100% {
+    transform: translate3d(2.5%, 1.5%, 0) scaleY(1.06);
+  }
+}
+
+@keyframes wpPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 120px), 114vh, 0) rotate(var(--petal-turn, 420deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-petal {
+    display: none;
+  }
+  .wp-star--twinkle,
+  .wp-aurora {
+    animation: none;
+  }
+}
