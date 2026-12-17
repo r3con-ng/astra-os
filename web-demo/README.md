@@ -1,5 +1,7 @@
 # Astra OS — Web Demo 2.0
 
+![Astra OS Web Demo 2.0 announcement](public/brand/web-demo-2-announcement.png)
+
 A public concept site and a fully interactive **browser desktop simulation** for Astra OS, a proposed India-first, student-focused Linux distribution built on Debian Stable + KDE Plasma.
 
 > **Honest status: Phase 1A infrastructure alpha.** There is **no bootable ISO, installer, real package archive or kernel** yet. Everything on `/demo` is a web simulation. Toggles do not change your device, “installs” do not install software, and the Terminal never starts a shell.
