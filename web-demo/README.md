@@ -5,6 +5,8 @@ A public concept site and a fully interactive **browser desktop simulation** for
 > **Honest status: Phase 1A infrastructure alpha.** There is **no bootable ISO, installer, real package archive or kernel** yet. Everything on `/demo` is a web simulation. Toggles do not change your device, “installs” do not install software, and the Terminal never starts a shell.
 
 - Public repository: <https://github.com/r3con-ng/astra-os>
+- **Live web demo:** <https://astra-os-web-demo.vercel.app/>
+- **Interactive desktop:** <https://astra-os-web-demo.vercel.app/demo>
 - Design direction: a dark dusk identity inspired by the Garuda Linux Mokka art direction described in the brief, rebuilt with original Astra colours, artwork and UI.
 - Everything in this project runs locally in the browser. No backend, no accounts, no analytics, no API keys.
 

@@ -4,6 +4,12 @@ An independent open-source operating system proposal for students, educators and
 
 **Status: Phase 1A infrastructure alpha. No bootable ISO or production release exists.** Astra OS is a working project name pending formal trademark clearance. This independent educational Linux initiative is unrelated to the existing Astra Linux distribution and is not affiliated with Debian, KDE, C-DAC or the Government of India.
 
+## Interactive Web Demo 2.0
+
+**[Launch Astra OS Web Demo 2.0](https://astra-os-web-demo.vercel.app/)** | [Open the simulated desktop](https://astra-os-web-demo.vercel.app/demo) | [Web demo source and documentation](web-demo/README.md)
+
+Explore the student-focused Astra desktop concept directly in your browser, including a simulated launcher, windows, Files, Terminal, Notes, Education, Settings and more. **This is a browser simulation, not a bootable operating system, installer, or downloadable ISO.** The real Debian/KDE distribution is still in development.
+
 ## Goals
 - Debian Stable and KDE Plasma foundation; small, maintainable distribution-specific layer.
 - Offline-first student productivity and educational packs.
