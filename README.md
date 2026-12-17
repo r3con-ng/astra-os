@@ -6,6 +6,8 @@ An independent open-source operating system proposal for students, educators and
 
 ## Interactive Web Demo 2.0
 
+![Astra OS Web Demo 2.0 milestone graphic](web-demo/public/brand/web-demo-2-announcement.png)
+
 **[Launch Astra OS Web Demo 2.0](https://astra-os-web-demo.vercel.app/)** | [Open the simulated desktop](https://astra-os-web-demo.vercel.app/demo) | [Web demo source and documentation](web-demo/README.md)
 
 Explore the student-focused Astra desktop concept directly in your browser, including a simulated launcher, windows, Files, Terminal, Notes, Education, Settings and more. **This is a browser simulation, not a bootable operating system, installer, or downloadable ISO.** The real Debian/KDE distribution is still in development.
