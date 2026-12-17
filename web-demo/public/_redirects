@@ -1,0 +1,2 @@
+# SPA fallback for Netlify / Cloudflare Pages so deep links such as /demo work.
+/*  /index.html  200

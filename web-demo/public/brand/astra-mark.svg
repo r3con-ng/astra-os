@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="astra-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4f0ff"/>
+      <stop offset=".5" stop-color="#c8b6ff"/>
+      <stop offset="1" stop-color="#fa9c9c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#141526"/>
+  <path d="M32 7c2.6 12.6 8.4 19.2 25 25-16.6 5.8-22.4 12.4-25 25-2.6-12.6-8.4-19.2-25-25C23.6 26.2 29.4 19.6 32 7Z" fill="url(#astra-grad)"/>
+  <circle cx="32" cy="32" r="5.4" fill="#141526"/>
+  <circle cx="32" cy="32" r="2.2" fill="#f4f0ff"/>
+</svg>

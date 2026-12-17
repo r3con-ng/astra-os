@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+
+  /* Astra palette — inspired by dusk, not copied from any product */
+  --midnight: #10121e;
+  --midnight-deep: #0a0b14;
+  --graphite: #1a1b2a;
+  --graphite-soft: #22233a;
+  --mauve: #a89bce;
+  --lavender: #c8b6ff;
+  --coral: #fa9c9c;
+  --text: #f4f0ff;
+  --text-soft: #d7d2e8;
+  --text-muted: #a39dba;
+  --text-faint: #766f93;
+  --mint: #9ee6c4;
+  --amber: #ffd18a;
+  --sky: #9ecbff;
+  --rose: #f78fb3;
+
+  /* Accent (overridden on the desktop root by Settings) */
+  --accent: #c8b6ff;
+  --accent-rgb: 200, 182, 255;
+
+  /* Site / marketing surfaces */
+  --site-bg: #0b0c16;
+  --site-bg-soft: #10111e;
+  --site-panel: rgba(24, 25, 42, 0.72);
+  --site-panel-strong: rgba(22, 23, 39, 0.94);
+  --site-border: rgba(200, 182, 255, 0.14);
+  --site-border-strong: rgba(200, 182, 255, 0.28);
+  --site-gradient-text: linear-gradient(100deg, #f4f0ff 0%, #c8b6ff 42%, #fa9c9c 100%);
+
+  /* Typography */
+  --font-display: 'Outfit Variable', 'Outfit', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-ui: 'Manrope Variable', 'Manrope', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Shape & depth */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --shadow-soft: 0 18px 50px -20px rgba(0, 0, 0, 0.65);
+  --shadow-panel: 0 30px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(244, 240, 255, 0.04) inset;
+  --shadow-glow: 0 0 60px -12px rgba(var(--accent-rgb), 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+
+  --site-max: 1180px;
+  --site-gutter: clamp(20px, 4vw, 44px);
+}
