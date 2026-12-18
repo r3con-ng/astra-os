@@ -9,6 +9,12 @@ class LayoutTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).is_file())
 
+    def test_phase_1b_checklist_linked(self):
+        checklist = ROOT / "docs/phase-1b-prerequisites.md"
+        self.assertTrue(checklist.is_file())
+        self.assertIn("docs/phase-1b-prerequisites.md", (ROOT / "ROADMAP.md").read_text())
+        self.assertIn("Status: planned", checklist.read_text())
+
     def test_no_build_claim(self):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("No bootable ISO", readme)
