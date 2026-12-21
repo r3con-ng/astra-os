@@ -8,7 +8,7 @@ jobs:
   docs-and-scripts:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate shell and tests
         run: bash scripts/validate.sh
       - name: Check for whitespace errors
