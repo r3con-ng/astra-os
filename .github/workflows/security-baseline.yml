@@ -12,7 +12,7 @@ jobs:
   secret-patterns-and-artifacts:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check tracked files for prohibited artifacts
         shell: bash
         run: |
