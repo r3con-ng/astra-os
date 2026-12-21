@@ -137,9 +137,7 @@ Web Demo 2.0/
 │  ├─ styles/                  # tokens, base, wallpaper, landing, shell, apps (plain global CSS, prefixed)
 │  └─ tests/                   # Vitest unit tests
 ├─ docs/                       # reference analysis, architecture, design system, security, a11y, test plan, limitations, contracts
-├─ ATTRIBUTION.md
-├─ WEB_DEMO_MASTER_PROMPT.md
-└─ REFERENCE_INSPIRED_MASTER_PROMPT.md
+└─ ATTRIBUTION.md
 ```
 
 ## Architecture in brief
@@ -162,7 +160,6 @@ Web Demo 2.0/
 - [docs/test-plan.md](docs/test-plan.md) — test strategy, coverage, exact commands, results and regression fixes.
 - [docs/known-limitations.md](docs/known-limitations.md) — everything this demo is not, plus legal/naming caveats.
 - [ATTRIBUTION.md](ATTRIBUTION.md) — credits and licence review.
-- [WEB_DEMO_MASTER_PROMPT.md](WEB_DEMO_MASTER_PROMPT.md) — the working engineering brief for this edition.
 
 ## Independence, privacy and licence
 
