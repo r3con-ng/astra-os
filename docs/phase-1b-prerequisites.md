@@ -2,6 +2,10 @@
 
 **Status: planned; not a validated build environment or an OS release.** This checklist covers issue #2 and prepares the implementation in issue #4. No image or ISO is built by following the read-only checks below.
 
+## Progress notes (2026-12-26, AST-001)
+
+The input-freezing portion of issue #4 now has concrete artifacts, validated statically: `build/inputs.lock.json` (verified base-image digest, snapshot-pinned apt archive and exact live-build version with provenance), `build/Containerfile` (the versioned environment recipe), `scripts/validate-build-inputs.sh` (offline validator, wired into `scripts/validate.sh` and CI) and `scripts/build-env.sh` (guarded build runner that dry-runs by default). Full details and the remaining unverified items are in [Phase 1B build inputs](phase-1b-inputs.md). All runtime checkboxes below stay open until an approved build actually runs.
+
 ## 1. Check the development host
 
 - [ ] Use a trusted Linux workstation with Git, Bash and an available container or VM runtime.

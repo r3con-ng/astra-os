@@ -39,3 +39,7 @@ Licensing intent: preserve upstream licences and publish original code under an 
 ## Phase 1A development
 
 Run `bash scripts/check-host.sh` for a read-only local readiness report and `bash scripts/validate.sh` for repository tests. See [Phase 1A findings](docs/phase-1a.md), [AI development policy](docs/AI-DEVELOPMENT.md) and [contribution guide](CONTRIBUTING.md). AI models assist engineering under human review; collaboration and feedback are welcome.
+
+## Phase 1B progress
+
+The isolated Debian build environment inputs are now pinned in `build/inputs.lock.json` with a versioned container recipe (`build/Containerfile`) and offline validation wired into the repository checks. The environment itself has not been built yet and no ISO exists. See [Phase 1B build inputs](docs/phase-1b-inputs.md) for the verified values and the remaining unverified runtime steps.
