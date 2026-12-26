@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "description": "Astra OS Phase 1B isolated Debian build environment inputs (issue #4). Immutable inputs verified against upstream sources on the retrieval date below. Runtime values such as the transitive package closure remain pending an approved container run.",
+  "retrieved_on": "2026-12-26",
+  "target_architecture": "amd64",
+  "base_image": {
+    "reference": "debian:trixie-slim",
+    "index_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+    "platform": "linux/amd64",
+    "platform_manifest_digest": "sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea",
+    "last_pushed": "2026-12-19T02:24:10.644784856Z",
+    "source": "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim"
+  },
+  "apt": {
+    "codename": "trixie",
+    "snapshot_base": "https://snapshot.debian.org/archive/debian",
+    "snapshot_timestamp": "20261226T000000Z",
+    "components": [
+      "main"
+    ],
+    "release_metadata": {
+      "date": "Sat, 21 Nov 2026 09:15:44 UTC",
+      "sha256_of_retrieved_inrelease": "sha256:bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "note": "SHA-256 computed from the InRelease document retrieved over HTTPS on 2026-12-26. apt re-verifies the embedded Debian Release signature at build time; content integrity comes from that signature, not from transport encryption."
+    }
+  },
+  "packages": {
+    "live-build": {
+      "version": "1:20250505+deb13u1",
+      "architecture": "all",
+      "binary_sha1": "4dd9682896f13d1824d3819773791c3595076436",
+      "depends": [
+        "cpio",
+        "debootstrap"
+      ],
+      "recommends": [
+        "apt-utils",
+        "bzip2",
+        "cryptsetup",
+        "file",
+        "live-boot-doc",
+        "live-config-doc",
+        "live-manual-html",
+        "rsync",
+        "systemd-container",
+        "wget",
+        "xz-utils"
+      ],
+      "suggests": [
+        "e2fsprogs",
+        "eatmydata",
+        "git",
+        "mtd-utils",
+        "parted"
+      ],
+      "sources": [
+        "https://snapshot.debian.org/mr/binary/live-build/",
+        "https://snapshot.debian.org/mr/binary/live-build/1:20250505+deb13u1/binfiles",
+        "https://packages.debian.org/trixie/live-build"
+      ]
+    },
+    "explicit_environment_utilities": {
+      "note": "Installed beside the pinned live-build with --no-install-recommends so the build environment can compress artifacts and inspect files. live-build's Depends (cpio, debootstrap) resolve automatically.",
+      "names": [
+        "file",
+        "rsync",
+        "xz-utils"
+      ]
+    }
+  },
+  "build_workspace": {
+    "container_path": "/build",
+    "requirement": "live-build requires build directories without spaces; every path used inside the environment must be space-free regardless of the host checkout location."
+  },
+  "pending_runtime_verification": [
+    "effective user and daemon security options inside a fresh rootless environment",
+    "exact direct and transitive package versions via dpkg -l inside the container",
+    "repeatable bootstrap in a second fresh environment with manifest comparison",
+    "clean teardown that leaves the host checkout and settings untouched"
+  ]
+}

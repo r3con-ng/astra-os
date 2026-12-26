@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1
+# Astra OS — Phase 1B isolated Debian build environment (issue #4).
+#
+# Immutable inputs are pinned in build/inputs.lock.json; run
+# scripts/validate-build-inputs.sh (offline) before any build and after
+# every change to this recipe. Update the lock whenever a pin changes.
+#
+# This recipe only prepares an environment. It builds no ISO and does not
+# require privileges, host mounts or device access. Executing it downloads
+# the pinned base image and Debian packages, which needs maintainer approval.
+FROM --platform=linux/amd64 debian:trixie-slim@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+
+# Defaults mirror the input lock so a bare build stays pinned; the guarded
+# runner in scripts/build-env.sh passes these explicitly from the lock.
+ARG DEBIAN_SNAPSHOT=20261226T000000Z
+ARG LIVE_BUILD_VERSION=1:20250505+deb13u1
+
+# Replace the rolling trixie sources with the immutable snapshot archive.
+# Content integrity comes from apt's Release-signature verification, not
+# from TLS; the signed metadata hash is recorded in the input lock.
+RUN printf 'deb http://snapshot.debian.org/archive/debian/%s trixie main\n' "${DEBIAN_SNAPSHOT}" \
+        > /etc/apt/sources.list.d/snapshot.list \
+ && rm -f /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        "live-build=${LIVE_BUILD_VERSION}" \
+        file \
+        rsync \
+        xz-utils \
+ && rm -rf /var/lib/apt/lists/* \
+ && apt-get clean
+
+# Space-free workspace: live-build refuses paths containing spaces, so the
+# container-internal layout must not inherit the host checkout location.
+WORKDIR /build
+
+ENTRYPOINT ["/usr/bin/lb"]
+CMD ["--help"]
